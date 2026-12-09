@@ -2,23 +2,26 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.9.37">
+<meta name="generator" content="quarto-1.11.9">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 <meta name="author" content="Nunzio Knerr">
 <meta name="author" content="Robert Godfree">
-<meta name="dcterms.date" content="2026-05-26">
+<meta name="dcterms.date" content="2026-12-04">
 
 <title>Introduction to pannotator package</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
 */
-code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
-div.columns{display: flex; gap: min(4vw, 1.5em);}
-div.column{flex: auto; overflow-x: auto;}
+div.columns{display: flex; gap: 1.5em;}
+div.column{flex: auto;}
+@media screen {
+div.columns{gap: min(4vw, 1.5em);}
+div.column{overflow-x: auto;}
+}
 div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
 ul.task-list{list-style: none;}
 ul.task-list li input[type="checkbox"] {
@@ -72,14 +75,15 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-a9fecfbba2aca19571c772d0688918a3.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-1758191d8eca92170d55df84bdd45b3a.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -111,7 +115,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 
 </head>
 
-<body class="quarto-light">
+<body class="quarto-light"><a id="quarto-skip-link" class="visually-hidden-focusable" href="#quarto-document-content">Skip to main content</a>
 
 <div id="quarto-search-results"></div>
 <!-- content -->
@@ -119,7 +123,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <!-- sidebar -->
 <!-- margin-sidebar -->
     <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
-        <nav id="TOC" role="doc-toc" class="toc-active">
+        <nav id="TOC" role="doc-toc" aria-labelledby="toc-title" class="toc-active">
     <h2 id="toc-title">On this page</h2>
    
   <ul>
@@ -151,7 +155,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="pannotator_vignette.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
     </div>
 <!-- main -->
-<main class="content" id="quarto-document-content">
+<main class="content" id="quarto-document-content" tabindex="-1">
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -173,7 +177,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <div>
     <div class="quarto-title-meta-heading">Published</div>
     <div class="quarto-title-meta-contents">
-      <p class="date">May 26, 2026</p>
+      <p class="date">December 4, 2026</p>
     </div>
   </div>
   
@@ -194,46 +198,47 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1"></a><span class="fu">library</span>(pannotator)</span>
-<span id="cb1-2"><a href="#cb1-2"></a></span>
-<span id="cb1-3"><a href="#cb1-3"></a><span class="fu">options</span>(<span class="at">shiny.port =</span> httpuv<span class="sc">::</span><span class="fu">randomPort</span>(), <span class="at">shiny.launch.browser =</span> .rs.invokeShinyWindowExternal, <span class="at">shiny.maxRequestSize =</span> <span class="dv">9000</span> <span class="sc">*</span> <span class="dv">1024</span><span class="sc">^</span><span class="dv">2</span>)</span>
-<span id="cb1-4"><a href="#cb1-4"></a></span>
-<span id="cb1-5"><a href="#cb1-5"></a><span class="fu">run_app</span>()</span>
-<span id="cb1-6"><a href="#cb1-6"></a></span>
-<span id="cb1-7"><a href="#cb1-7"></a><span class="co"># Optional: launch with a project-specific YAML file</span></span>
-<span id="cb1-8"><a href="#cb1-8"></a><span class="co"># run_app(projectSettingsFile = "C:/path/to/project.yml")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-label="1"></a><span class="fu">library</span>(pannotator)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-label="2"></a></span>
+<span id="cb1-3"><a href="#cb1-3" aria-label="3"></a><span class="fu">options</span>(<span class="at">shiny.port =</span> httpuv<span class="sc">::</span><span class="fu">randomPort</span>(), <span class="at">shiny.launch.browser =</span> .rs.invokeShinyWindowExternal, <span class="at">shiny.maxRequestSize =</span> <span class="dv">9000</span> <span class="sc">*</span> <span class="dv">1024</span><span class="sc">^</span><span class="dv">2</span>)</span>
+<span id="cb1-4"><a href="#cb1-4" aria-label="4"></a></span>
+<span id="cb1-5"><a href="#cb1-5" aria-label="5"></a><span class="fu">run_app</span>()</span>
+<span id="cb1-6"><a href="#cb1-6" aria-label="6"></a></span>
+<span id="cb1-7"><a href="#cb1-7" aria-label="7"></a><span class="co"># Optional: launch with a project-specific YAML file</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-label="8"></a><span class="co"># run_app(projectSettingsFile = "C:/path/to/project.yml")</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
-<p>By default <code>run_app()</code> uses the current user settings stored by the package. If you export a project YAML from the Settings panel you can pass it back into <code>run_app(projectSettingsFile = ...)</code> to reopen the app with project-specific panel layout, lookup, and styling preferences.</p>
+<p>By default <code>run_app()</code> uses the current user settings stored by the package. A project YAML can be opened at startup with <code>run_app(projectSettingsFile = ...)</code> or from <code>Settings &gt; Main Settings &gt; Project Settings &gt; Load Project YAML</code>. Loading a project reloads the app with its panel layout, lookups, and styling preferences; reopen the <code>.kmz</code> file to continue annotating. A relative <code>projectFolder</code> is resolved from the YAML file’s directory (<code>.</code> means the same directory), and relative lookup, help-file, and annotation paths are resolved from that project folder.</p>
 </section>
 <section id="user-interface-layout" class="level2">
 <h2 class="anchored" data-anchor-id="user-interface-layout">User Interface Layout</h2>
-<p>The current pannotator interface is organised around a workspace with three primary panels across the top row and an annotation table across the full width below. The Mapping Panel contains the <code>.kmz</code> loader, overlay controls, Leaflet map, and map drawing tools. The Image Panel contains the image selector, 360-degree viewing mode, drawing mode, and crop export tools. The Annotation Panel contains the user selector, active image and annotation file information, help buttons for enabled lookups, export tools, and the annotation cards associated with whole-image, map, and image geometries. The Annotation Table panel provides a single place to review annotation records across images and geometries.</p>
+<p>The interface figures show pannotator 1.1.1 with demonstration lookups and annotations.</p>
+<p>The current pannotator interface places the Mapping and Image panels side by side, with the Annotation Table beneath them and the Annotation Panel alongside on the right. The Mapping Panel contains the <code>.kmz</code> loader, overlay controls, Leaflet map, and map drawing tools. The Image Panel contains the image selector, 360-degree viewing mode, drawing mode, and crop export tools. The Annotation Panel contains the user selector, active image and annotation file information, help buttons for enabled lookups, export tools, and the annotation cards associated with whole-image, map, and image geometries. The Annotation Table panel provides a single place to review annotation records across images and geometries. On narrower screens the panels stack vertically.</p>
 <p>Settings are now separate from the Annotation Panel itself. They can be shown below the workspace or opened as a left or right drawer, depending on the current layout setting.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="Images/Figure1_small.jpg" class="img-fluid figure-img" style="width:95.0%"></p>
-<figcaption>Example pannotator workspace showing the top-row Mapping, Image, and Annotation panels.</figcaption>
+<figcaption>Example pannotator workspace showing the Mapping and Image panels, the Annotation Table below them, and the Annotation Panel on the right.</figcaption>
 </figure>
 </div>
 <section id="setup-and-configuration" class="level3">
 <h3 class="anchored" data-anchor-id="setup-and-configuration">Setup and Configuration</h3>
-<p>The Settings area now provides a persistent configuration workflow instead of a pop-up menu. A compact control strip at the top of Settings contains the <code>Show workflow guidance notices</code> option, a <code>Clear All Annotations Data</code> button, and <code>Apply Changes</code>. Messages such as lookup-table saves and pending layout changes appear above the settings tabs so they remain visible regardless of which tab is open.</p>
+<p>The Settings area provides a persistent configuration workflow. Its header contains a <code>Guided Tour</code> button, and a compact control strip contains the <code>Show workflow guidance notices</code> and <code>Ask for guided tour on startup</code> options, a <code>Clear All Annotations Data</code> button, and <code>Apply Changes</code>. Messages such as lookup-table saves and pending layout changes appear above the settings tabs so they remain visible regardless of which tab is open.</p>
 <p>The <code>Main Settings</code> tab is grouped into accordion sections:</p>
 <ol type="A">
 <li><code>System Dependencies</code>: checks whether ExifTool is installed and can install it when supported. ExifTool is required for reading image metadata from <code>.kmz</code> imagery.</li>
-<li><code>Project Settings</code>: exports the current settings to a project YAML file for use with <code>run_app(projectSettingsFile = ...)</code>. This section also supports an export-only Google Maps API key so a project YAML can be written with <code>mapPanelSource: Google.Maps</code> without storing that key in the regular user settings.</li>
+<li><code>Project Settings</code>: opens an existing <code>.yaml</code> or <code>.yml</code> project using <code>Load Project YAML</code>, or saves a complete project folder using <code>Export All Project Files</code>. The export includes reusable YAML settings, lookup CSVs, help files, and annotations RDS. This section also supports an export-only Google Maps API key so a project YAML can be written with <code>mapPanelSource: Google.Maps</code> without storing that key in the regular user settings.</li>
 <li><code>Layout Settings</code>: controls where Settings are displayed (<code>Below Main Panels</code> or <code>Settings Drawer</code>), which side the drawer opens from, the app theme, light/dark mode, and the relative widths of the Mapping, Image, and Annotation panels.</li>
 <li><code>Mapping Panel Settings</code>: controls the basemap and map geometry styles.</li>
 <li><code>Image Panel Settings</code>: controls styling for points, rectangles, and polygons drawn on flattened equirectangular images, including whether polygon stroke and fill appear in exported crop images.</li>
 <li><code>Annotation Panel Settings</code>: controls the username lookup file and the annotation export format.</li>
-<li><code>Username Table Editor</code>: usernames table can be opened for in-place editing when required.</li>
-<li><code>Annotation Table Settings</code>: documents how the full-width annotation table uses the enabled lookup structure.</li>
+<li><code>Username Table Editor</code>: the username table can be opened for in-place editing within <code>Annotation Panel Settings</code> when required.</li>
+<li><code>Annotation Table Settings</code>: documents how the annotation table uses the enabled lookup structure.</li>
 </ol>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="Images/Figure2_small.jpg" class="img-fluid figure-img" style="width:95.0%"></p>
-<figcaption>Main settings accordion sections, including layout, theme, username, and annotation table options.</figcaption>
+<figcaption>Main settings options, including project loading and export, layout, theme, username, and annotation table controls.</figcaption>
 </figure>
 </div>
 <p>The <code>Lookups</code> tab now uses accordions for each lookup. Lookup 1 is always available, while Lookups 2 to 4 can be enabled or disabled. Each lookup includes a label, a <code>.csv</code> file selector, an optional in-place editor button for the lookup table, and a <code>.pdf</code> help-file selector (Figure 3). The lookup <code>.csv</code> file has two columns: <code>display</code> and <code>value</code>. The <code>display</code> text appears in the Annotation Panel while the <code>value</code> is written to the exported data. Help buttons are shown in the Annotation Panel only for lookups that are currently enabled.</p>
@@ -244,8 +249,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <figcaption>Lookup accordion and in-place lookup table editor.</figcaption>
 </figure>
 </div>
-<p><strong>Note</strong>: once changes have been made to settings and configurations you can update them by clicking the <code>Apply Changes</code> button.</p>
-<p><strong>Warning! If you change and update Lookup tables while in the process of annotating images, the structure of the annotation dataframe and exported annotation data will also change. This may affect the validity of data.</strong></p>
+<p><strong>Note</strong>: once changes have been made to settings and configurations you can update them by clicking the <code>Apply Changes</code> button. Changes to lookups or map and image display settings clear the current <code>.kmz</code> workspace so its layers can be rebuilt; reopen the <code>.kmz</code> file after applying these changes. Layout changes reload the app.</p>
+<p><strong>Warning! Changing lookup values or labels while annotating can change the meaning of recorded values and the labels used in exported data. Review existing annotations before continuing with revised lookups.</strong></p>
 </section>
 </section>
 <section id="mapping-panel" class="level2">
@@ -254,7 +259,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="Images/Figure4_small.jpg" class="img-fluid figure-img" style="width:95.0%"></p>
-<figcaption>Mapping window (left) with overlay function (right).</figcaption>
+<figcaption>Mapping panel with camera locations (left) and an illustrative KML polygon overlay (right).</figcaption>
 </figure>
 </div>
 <p>The window contains zoom in and zoom out buttons, a toolbar for drawing on the map and editing geometries, options for hiding various mapping layers, and the leaflet measure plugin (Figure 5A) which can be used to determine the distance of any feature from the location of a selected image or any other point on the map and calculate areas.</p>
@@ -265,7 +270,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </figure>
 </div>
 <p>The drawing toolbar allows the user to drop specific geolocation point markers (Figure 5B), rectangles (Figure 5C), and complex polygons (Figure 5D) that can then be annotated from the Annotation Panel. The appearance of these geometries can be altered in the <code>Mapping Panel Settings</code> section of Main Settings. The toolbar also contains options to move and edit all geometric objects. Whole-image annotation markers (Figure 5E) are added from the Annotation Panel.</p>
-<p>When a geometry is created by the user a linked dropdown menu appears in the Annotation Panel (see below) in which you can add data annotations. An object ID is also automatically generated based on the timestamp. In the Mapping Panel separate icons are now provided for geolocation point markers (map pin icon), whole image markers (image card; whole image markers identify the geographic location of the 360-degree image presented in the Image Panel), and polygons/rectangles (draw polygon icon) (Figure 5B-E). These icons also appear in the accompanying dropdown menus in the Annotation Panel (see below). When any geometric object is rolled over in the Mapping Panel the object ID is shown as a label, and if the geometry is clicked on the coloured icon type (i.e., point, polygon) is shown as well as the object ID (examples in Figure 5C-D). If multiple whole image annotations are created (and hence multiple markers linked to one underlying image and location) these will cluster on the map; the number of annotations/markers is indicated inside the cluster. When the cluster is clicked, the icons will spiderfy (i.e., explode or pop out) so that the markers can be individually selected (Figure 5E). The geolocation of whole image annotations cannot be changed, they will always retain the geolocation of the image they were assigned to.</p>
+<p>When a geometry is created by the user a linked dropdown menu appears in the Annotation Panel (see below) in which you can add data annotations. An object ID is also automatically generated based on the timestamp. In the Mapping Panel separate icons are now provided for geolocation point markers (map pin icon), whole image markers (image card; whole image markers identify the geographic location of the 360-degree image presented in the Image Panel), and polygons/rectangles (draw polygon icon) (Figure 5B-E). These icons also appear in the accompanying dropdown menus in the Annotation Panel (see below). When any geometric object is rolled over in the Mapping Panel the object ID is shown as a label, and if the geometry is clicked on the coloured icon type (i.e., point, polygon) is shown as well as the object ID. If multiple whole image annotations are created (and hence multiple markers linked to one underlying image and location) these will cluster on the map; the number of annotations/markers is indicated inside the cluster. When the cluster is clicked, the icons will spiderfy (i.e., explode or pop out) so that the markers can be individually selected (Figure 5E). The geolocation of whole image annotations cannot be changed, they will always retain the geolocation of the image they were assigned to.</p>
 <p>Finally, elements shown in the Mapping Panel are grouped according to (1) all 360 images from a <code>.kmz</code> file and the current image, (2) overlays, (3) whole-image annotation markers, and (4) map annotation markers and polygons. Each group has a checkbox to toggle visibility.</p>
 </section>
 <section id="image-panel" class="level2">
@@ -289,24 +294,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <p>When Drawing Mode is enabled, the Image Panel shows a flattened equirectangular image rather than the 360-degree Pannellum view (Figure 7). A toolbar allows the user to draw point markers, rectangles, and more complex polygons onto the equirectangular image in the same way as the Mapping Panel. This allows the user to select sub-images (<code>patches</code> or <code>crops</code>) or locations on the original image that are of interest. Any drawn geometric object can be moved and rectangles and polygons can be re-drawn. The display of geometric objects added in Drawing Mode can be altered from the <code>Image Panel Settings</code> section of Main Settings.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Images/Figure7_small.jpg" class="img-fluid figure-img" style="width:95.0%"></p>
-<figcaption>Drawing Mode allows the user to draw points, rectangles and polygons on flattened equirectangular images.</figcaption>
+<p><img src="Images/Figure7_small.jpg" class="img-fluid figure-img" style="width:45.0%"></p>
+<figcaption>Drawing Mode with point, rectangle, and polygon annotations on the flattened image, plus the crop export control.</figcaption>
 </figure>
 </div>
 <p>When a point or shape object is drawn onto the equirectangular image an ID number is created (based on timestamp) and added to the underlying annotation dataframe, along with its geometry (based on pixel locations). A linked annotation card also opens in the Annotation Panel for adding lookup-based data. Geometry icons and IDs are shown in both the annotation cards and in the Image Panel. The metadata containing the ID, geometry, and annotations are automatically saved to the annotation dataframe and all records can be exported as <code>.csv</code> or <code>.rds</code> files from the Annotation Panel.</p>
-<p>Finally, rectangle and polygon geometries drawn on a selected image can be exported using the <code>Export Cropped Polygon Images</code> button. This generates a cropped image file (<code>.png</code>) of the underlying equirectangular image based on the bounding box of the drawn geometries. If the geometry stroke (border) and fill are enabled the image is cropped to a bounding box with a small buffer, and if they are disabled the image is cropped to the exact dimensions of the geometry bounding box. The stroke and fill of polygons on the exported version of cropped sub-images can be turned on and off using the <code>Show Polygon Stroke/Fill In Cropped Image Export</code> settings in Main Settings.</p>
+<p>Finally, rectangle and polygon geometries drawn on a selected image can be exported using the <code>Export Cropped Polygon Images</code> button. This generates a cropped image file (<code>.png</code>) of the underlying equirectangular image based on the bounding box of the drawn geometries. The stroke and fill of polygons on the exported version of cropped sub-images can be turned on and off using the <code>Show Polygon Stroke/Fill In Cropped Image Export</code> settings in Main Settings.</p>
 <p>The name of a cropped image consists of the associated geometric object’s ID appended to the original 360-degree image name, while the geolocation of the underlying image is embedded in the metadata. Cropped images are saved in a user-selected folder.</p>
 </section>
 </section>
 <section id="annotation-panel" class="level2">
 <h2 class="anchored" data-anchor-id="annotation-panel">Annotation Panel</h2>
-<p>The purpose of the Annotation Panel is to generate data from camera images and linked geometries using pre-determined data fields and then export that data. The top of the panel shows the user name dropdown menu, annotation file name, the image file currently loaded in the Image Panel, help buttons for enabled lookups, and export controls. The user name list is customisable and each user name generates a separate annotation file. The ability to add multiple users is essential because it allows for evaluation of classification or scoring reliability among different users.</p>
+<p>The purpose of the Annotation Panel is to generate data from camera images and linked geometries using pre-determined data fields and then export that data. The top of the panel shows the user name dropdown menu, annotation file name, the image file currently loaded in the Image Panel, help buttons for enabled lookups, and export controls. The user name list is customisable, and records store the selected user name. Users share the project’s configured annotation file; exporting uses the selected user name in the output filename and includes all saved records. Use separate project annotation files when independent datasets are required for comparing users.</p>
 <section id="adding-data-records" class="level3">
 <h3 class="anchored" data-anchor-id="adding-data-records">Adding Data Records</h3>
 <p>A new data record is added to a selected equirectangular image by clicking the <code>Add A Whole Image Annotation</code> button (Figure 8). In the example provided the presence of the plant species (Mulga, <em>Acacia aneura</em>) is added to the image annotation. Lookup menus for adding records are user-defined according to the requirements of the project. Multiple new records can be added to each whole image; these are clustered in the Mapping Panel and exploded by clicking the cluster icon.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="Images/Figure8_small.jpg" class="img-fluid figure-img" style="width:95.0%"></p>
+<p><img src="Images/Figure8_small.jpg" class="img-fluid figure-img" style="width:55.0%"></p>
 <figcaption>Annotation Panel controls, including the user selector, lookup dropdown, and whole-image annotation record. The process is the same for points, rectangles and polygons drawn on maps or 360-degree equirectangular images.</figcaption>
 </figure>
 </div>
@@ -324,11 +329,11 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="exporting-data" class="level3">
 <h3 class="anchored" data-anchor-id="exporting-data">Exporting Data</h3>
-<p>Data may be exported in <code>.csv</code> and <code>.rds</code> formats. An example <code>.rds</code> file viewed in R is provided below (Figure 10). The file contains user name, ID, image file, feature type, geometry, and the user-defined lookup fields captured in the Annotation Panel.</p>
+<p>Data may be exported in <code>.csv</code> and <code>.rds</code> formats. Example exported records are shown below (Figure 10). The file contains user name, ID, source <code>.kmz</code> (<code>sourcekmz</code>), image file, feature type, radius, geometry, and the user-defined lookup fields captured in the Annotation Panel. Map geometries use geographic coordinates, while image geometries use image coordinates. The export retains all four configured lookup columns, including those that are disabled in the interface.</p>
 <div class="quarto-figure quarto-figure-center">
 <figure class="figure">
 <p><img src="Images/Figure10_small.jpg" class="img-fluid figure-img" style="width:95.0%"></p>
-<figcaption>Exported data file containing annotations appended to camera image metadata.</figcaption>
+<figcaption>Example annotation export showing all eleven fields for whole-image, map, and image records, including the source KMZ. Records are transposed for readability; the annotations illustrate the interface rather than survey results.</figcaption>
 </figure>
 </div>
 <p>Rectangle and polygon geometries drawn on a selected image in Drawing Mode of the Image Panel can be exported using the <code>Export Cropped Polygon Images</code> button. This generates cropped image file(s) (<code>.png</code>) that are saved to a user-defined folder.</p>
@@ -336,7 +341,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 </section>
 <section id="annotation-table-panel" class="level2">
 <h2 class="anchored" data-anchor-id="annotation-table-panel">Annotation Table Panel</h2>
-<p>The Annotation Table panel spans the full width below the main workspace. It provides a single place to review annotation records across images and geometry types. The table structure follows the enabled lookup configuration, so changing lookup labels or enabling and disabling lookups changes the columns that appear in the table and in exported data. When <code>rhandsontable</code> is available, the panel can be used for in-place review and editing workflows.</p>
+<p>The Annotation Table panel spans the area below the Mapping and Image panels, alongside the Annotation Panel. It provides a single place to review annotation records across images and geometry types. The table displays the enabled lookup columns and their configured labels; exported data retains all four configured lookup columns. When <code>rhandsontable</code> is available, the panel can be used for in-place review and editing workflows.</p>
 <section id="visualising-and-validating-data" class="level3">
 <h3 class="anchored" data-anchor-id="visualising-and-validating-data">Visualising and Validating Data</h3>
 <p>Below is a simple example of R code for visualising a sample of exported data using the R package mapview. Quarto files that contain a complete set of code for extracting and visualising species distribution data, cover data and tree crown health data, and that validate data extracted from images compared to data collected in the field are provided in the accompanying pannotator_examples and pannotator_data_validation files.</p>
@@ -344,28 +349,28 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1"></a><span class="fu">library</span>(mapview)</span>
-<span id="cb2-2"><a href="#cb2-2"></a><span class="fu">library</span>(sf)</span>
-<span id="cb2-3"><a href="#cb2-3"></a></span>
-<span id="cb2-4"><a href="#cb2-4"></a></span>
-<span id="cb2-5"><a href="#cb2-5"></a>df_annotation <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"C:/user_1_annotations.rds"</span>) <span class="co"># read in the .rds file</span></span>
-<span id="cb2-6"><a href="#cb2-6"></a>df_annotation <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(df_annotation, <span class="at">wkt =</span> <span class="st">"geometry"</span>,<span class="at">crs =</span> <span class="dv">4326</span>) <span class="co">#define </span></span>
-<span id="cb2-7"><a href="#cb2-7"></a><span class="co">#the geometry</span></span>
-<span id="cb2-8"><a href="#cb2-8"></a></span>
-<span id="cb2-9"><a href="#cb2-9"></a>df_annotation<span class="sc">$</span>dd2 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(df_annotation<span class="sc">$</span>dd2) <span class="co"># dd2 = -999 where crowns </span></span>
-<span id="cb2-10"><a href="#cb2-10"></a><span class="co"># have not been assessed for health (NA); range = 0 for no live leaves (entirely</span></span>
-<span id="cb2-11"><a href="#cb2-11"></a><span class="co"># dead) to 100 for entire crown healthy with green leaves</span></span>
-<span id="cb2-12"><a href="#cb2-12"></a></span>
-<span id="cb2-13"><a href="#cb2-13"></a>df_annotation <span class="ot">&lt;-</span> <span class="fu">subset</span>(df_annotation, dd2 <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">1</span> ) <span class="co"># select only records where </span></span>
-<span id="cb2-14"><a href="#cb2-14"></a><span class="co"># Allocasuarina crowns have been assessed for health; that is, excluding NA records</span></span>
-<span id="cb2-15"><a href="#cb2-15"></a></span>
-<span id="cb2-16"><a href="#cb2-16"></a></span>
-<span id="cb2-17"><a href="#cb2-17"></a><span class="fu">mapviewOptions</span>(<span class="at">basemaps =</span> <span class="fu">c</span>(<span class="st">"Esri.WorldImagery"</span>),</span>
-<span id="cb2-18"><a href="#cb2-18"></a>               <span class="at">vector.palette =</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"orange"</span>, <span class="st">"yellow"</span>, <span class="st">"green"</span>)),</span>
-<span id="cb2-19"><a href="#cb2-19"></a>               <span class="at">layers.control.pos =</span> <span class="st">"topright"</span>)</span>
-<span id="cb2-20"><a href="#cb2-20"></a></span>
-<span id="cb2-21"><a href="#cb2-21"></a></span>
-<span id="cb2-22"><a href="#cb2-22"></a><span class="fu">mapview</span>(df_annotation, <span class="at">zcol =</span> <span class="st">"dd2 "</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-label="1"></a><span class="fu">library</span>(mapview)</span>
+<span id="cb2-2"><a href="#cb2-2" aria-label="2"></a><span class="fu">library</span>(sf)</span>
+<span id="cb2-3"><a href="#cb2-3" aria-label="3"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-label="4"></a></span>
+<span id="cb2-5"><a href="#cb2-5" aria-label="5"></a>df_annotation <span class="ot">&lt;-</span> <span class="fu">readRDS</span>(<span class="st">"C:/user_1_annotations.rds"</span>) <span class="co"># read in the .rds file</span></span>
+<span id="cb2-6"><a href="#cb2-6" aria-label="6"></a>df_annotation <span class="ot">&lt;-</span> <span class="fu">st_as_sf</span>(df_annotation, <span class="at">wkt =</span> <span class="st">"geometry"</span>,<span class="at">crs =</span> <span class="dv">4326</span>) <span class="co">#define </span></span>
+<span id="cb2-7"><a href="#cb2-7" aria-label="7"></a><span class="co">#the geometry</span></span>
+<span id="cb2-8"><a href="#cb2-8" aria-label="8"></a></span>
+<span id="cb2-9"><a href="#cb2-9" aria-label="9"></a>df_annotation<span class="sc">$</span>dd2 <span class="ot">&lt;-</span> <span class="fu">as.numeric</span>(df_annotation<span class="sc">$</span>dd2) <span class="co"># dd2 = -999 where crowns </span></span>
+<span id="cb2-10"><a href="#cb2-10" aria-label="10"></a><span class="co"># have not been assessed for health (NA); range = 0 for no live leaves (entirely</span></span>
+<span id="cb2-11"><a href="#cb2-11" aria-label="11"></a><span class="co"># dead) to 100 for entire crown healthy with green leaves</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-label="12"></a></span>
+<span id="cb2-13"><a href="#cb2-13" aria-label="13"></a>df_annotation <span class="ot">&lt;-</span> <span class="fu">subset</span>(df_annotation, dd2 <span class="sc">&gt;</span> <span class="sc">-</span><span class="dv">1</span> ) <span class="co"># select only records where </span></span>
+<span id="cb2-14"><a href="#cb2-14" aria-label="14"></a><span class="co"># Allocasuarina crowns have been assessed for health; that is, excluding NA records</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-label="15"></a></span>
+<span id="cb2-16"><a href="#cb2-16" aria-label="16"></a></span>
+<span id="cb2-17"><a href="#cb2-17" aria-label="17"></a><span class="fu">mapviewOptions</span>(<span class="at">basemaps =</span> <span class="fu">c</span>(<span class="st">"Esri.WorldImagery"</span>),</span>
+<span id="cb2-18"><a href="#cb2-18" aria-label="18"></a>               <span class="at">vector.palette =</span> <span class="fu">colorRampPalette</span>(<span class="fu">c</span>(<span class="st">"red"</span>,<span class="st">"orange"</span>, <span class="st">"yellow"</span>, <span class="st">"green"</span>)),</span>
+<span id="cb2-19"><a href="#cb2-19" aria-label="19"></a>               <span class="at">layers.control.pos =</span> <span class="st">"topright"</span>)</span>
+<span id="cb2-20"><a href="#cb2-20" aria-label="20"></a></span>
+<span id="cb2-21"><a href="#cb2-21" aria-label="21"></a></span>
+<span id="cb2-22"><a href="#cb2-22" aria-label="22"></a><span class="fu">mapview</span>(df_annotation, <span class="at">zcol =</span> <span class="st">"dd2 "</span>, <span class="at">na.rm =</span> <span class="cn">TRUE</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="quarto-figure quarto-figure-center">
@@ -378,31 +383,31 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <div class="cell">
 <details class="code-fold">
 <summary>Show the code</summary>
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1"></a><span class="co"># read in the species data file #</span></span>
-<span id="cb3-2"><a href="#cb3-2"></a></span>
-<span id="cb3-3"><a href="#cb3-3"></a>species_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"Calibration_species.csv"</span>, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
-<span id="cb3-4"><a href="#cb3-4"></a></span>
-<span id="cb3-5"><a href="#cb3-5"></a><span class="co"># confirm that there are 79 plots of species data</span></span>
-<span id="cb3-6"><a href="#cb3-6"></a><span class="fu">cat</span>(<span class="st">"The number of rows in the dataframe is"</span>, <span class="fu">nrow</span>(species_data), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
-<span id="cb3-7"><a href="#cb3-7"></a></span>
-<span id="cb3-8"><a href="#cb3-8"></a></span>
-<span id="cb3-9"><a href="#cb3-9"></a><span class="co"># now determine the relationship between plot-level species counts in the field survey versus camera survey counts. abline adds a linear model to the plot   #</span></span>
-<span id="cb3-10"><a href="#cb3-10"></a></span>
-<span id="cb3-11"><a href="#cb3-11"></a><span class="fu">plot</span>(species_data<span class="sc">$</span>No_Field_species, species_data<span class="sc">$</span>No_Camera_species,</span>
-<span id="cb3-12"><a href="#cb3-12"></a>     <span class="at">main =</span> <span class="st">"Plot-level species richness"</span>,</span>
-<span id="cb3-13"><a href="#cb3-13"></a>     <span class="at">xlab =</span> <span class="st">"No. of species (Field Survey)"</span>,</span>
-<span id="cb3-14"><a href="#cb3-14"></a>     <span class="at">ylab =</span> <span class="st">"No. of species (Camera Survey)"</span>,</span>
-<span id="cb3-15"><a href="#cb3-15"></a>     <span class="at">pch =</span> <span class="dv">16</span>,  <span class="co"># Use filled circles as data points</span></span>
-<span id="cb3-16"><a href="#cb3-16"></a>     <span class="at">col =</span> <span class="st">"black"</span>,  <span class="co"># Set point color </span></span>
-<span id="cb3-17"><a href="#cb3-17"></a>     <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>),  <span class="co"># Set y-axis limits</span></span>
-<span id="cb3-18"><a href="#cb3-18"></a>     <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>))  <span class="co"># Set x-axis limits</span></span>
-<span id="cb3-19"><a href="#cb3-19"></a><span class="fu">abline</span>(<span class="fu">lm</span>(No_Camera_species <span class="sc">~</span> No_Field_species, <span class="at">data =</span> species_data), <span class="at">col =</span> <span class="st">"red"</span>)</span>
-<span id="cb3-20"><a href="#cb3-20"></a></span>
-<span id="cb3-21"><a href="#cb3-21"></a><span class="co"># view the linear model statistics #</span></span>
-<span id="cb3-22"><a href="#cb3-22"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(No_Camera_species <span class="sc">~</span> No_Field_species, <span class="at">data =</span> species_data)</span>
-<span id="cb3-23"><a href="#cb3-23"></a></span>
-<span id="cb3-24"><a href="#cb3-24"></a>model_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(model)</span>
-<span id="cb3-25"><a href="#cb3-25"></a><span class="fu">print</span>(model_summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource r number-lines code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-label="1"></a><span class="co"># read in the species data file #</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-label="2"></a></span>
+<span id="cb3-3"><a href="#cb3-3" aria-label="3"></a>species_data <span class="ot">&lt;-</span> <span class="fu">read.csv</span>(<span class="st">"Calibration_species.csv"</span>, <span class="at">stringsAsFactors =</span> <span class="cn">FALSE</span>)</span>
+<span id="cb3-4"><a href="#cb3-4" aria-label="4"></a></span>
+<span id="cb3-5"><a href="#cb3-5" aria-label="5"></a><span class="co"># confirm that there are 79 plots of species data</span></span>
+<span id="cb3-6"><a href="#cb3-6" aria-label="6"></a><span class="fu">cat</span>(<span class="st">"The number of rows in the dataframe is"</span>, <span class="fu">nrow</span>(species_data), <span class="st">"</span><span class="sc">\n</span><span class="st">"</span>)</span>
+<span id="cb3-7"><a href="#cb3-7" aria-label="7"></a></span>
+<span id="cb3-8"><a href="#cb3-8" aria-label="8"></a></span>
+<span id="cb3-9"><a href="#cb3-9" aria-label="9"></a><span class="co"># now determine the relationship between plot-level species counts in the field survey versus camera survey counts. abline adds a linear model to the plot   #</span></span>
+<span id="cb3-10"><a href="#cb3-10" aria-label="10"></a></span>
+<span id="cb3-11"><a href="#cb3-11" aria-label="11"></a><span class="fu">plot</span>(species_data<span class="sc">$</span>No_Field_species, species_data<span class="sc">$</span>No_Camera_species,</span>
+<span id="cb3-12"><a href="#cb3-12" aria-label="12"></a>     <span class="at">main =</span> <span class="st">"Plot-level species richness"</span>,</span>
+<span id="cb3-13"><a href="#cb3-13" aria-label="13"></a>     <span class="at">xlab =</span> <span class="st">"No. of species (Field Survey)"</span>,</span>
+<span id="cb3-14"><a href="#cb3-14" aria-label="14"></a>     <span class="at">ylab =</span> <span class="st">"No. of species (Camera Survey)"</span>,</span>
+<span id="cb3-15"><a href="#cb3-15" aria-label="15"></a>     <span class="at">pch =</span> <span class="dv">16</span>,  <span class="co"># Use filled circles as data points</span></span>
+<span id="cb3-16"><a href="#cb3-16" aria-label="16"></a>     <span class="at">col =</span> <span class="st">"black"</span>,  <span class="co"># Set point color </span></span>
+<span id="cb3-17"><a href="#cb3-17" aria-label="17"></a>     <span class="at">ylim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>),  <span class="co"># Set y-axis limits</span></span>
+<span id="cb3-18"><a href="#cb3-18" aria-label="18"></a>     <span class="at">xlim =</span> <span class="fu">c</span>(<span class="dv">0</span>, <span class="dv">8</span>))  <span class="co"># Set x-axis limits</span></span>
+<span id="cb3-19"><a href="#cb3-19" aria-label="19"></a><span class="fu">abline</span>(<span class="fu">lm</span>(No_Camera_species <span class="sc">~</span> No_Field_species, <span class="at">data =</span> species_data), <span class="at">col =</span> <span class="st">"red"</span>)</span>
+<span id="cb3-20"><a href="#cb3-20" aria-label="20"></a></span>
+<span id="cb3-21"><a href="#cb3-21" aria-label="21"></a><span class="co"># view the linear model statistics #</span></span>
+<span id="cb3-22"><a href="#cb3-22" aria-label="22"></a>model <span class="ot">&lt;-</span> <span class="fu">lm</span>(No_Camera_species <span class="sc">~</span> No_Field_species, <span class="at">data =</span> species_data)</span>
+<span id="cb3-23"><a href="#cb3-23" aria-label="23"></a></span>
+<span id="cb3-24"><a href="#cb3-24" aria-label="24"></a>model_summary <span class="ot">&lt;-</span> <span class="fu">summary</span>(model)</span>
+<span id="cb3-25"><a href="#cb3-25" aria-label="25"></a><span class="fu">print</span>(model_summary)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <div class="quarto-figure quarto-figure-center">
@@ -496,7 +501,8 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
       // Inspect non-navigation links and adorn them if external
-     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      window.quartoDecorateExternalLinks = function (root) {
+     var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
       for (var i=0; i<links.length; i++) {
         const link = links[i];
         if (!isInternal(link.href)) {
@@ -505,8 +511,69 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           if (link.dataset.originalHref !== undefined) {
             link.href = link.dataset.originalHref;
           }
+          if (!link.classList.contains('no-external-icon')) {
+          }
         }
       }
+      };
+      window.quartoDecorateExternalLinks(window.document);
+    // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+    // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+    const hideOnEscAndFocusOut = {
+      name: 'hideOnEscAndFocusOut',
+      defaultValue: true,
+      fn(instance) {
+        const dismiss = () => {
+          // A show scheduled by the trigger delay would otherwise reopen it
+          instance.clearDelayTimeouts();
+          instance.hide();
+        };
+        const onKeyDown = (event) => {
+          if (event.key !== 'Escape') {
+            return;
+          }
+          // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+          // except an open reveal.js slide menu, which Esc should close too.
+          // The menu handles keys only when its keyboard option is on.
+          const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+            window.Reveal.getConfig().menu?.keyboard !== false;
+          if (!menuHandlesEsc) {
+            event.stopPropagation();
+          }
+          if (instance.popper.contains(window.document.activeElement)) {
+            // Disabled while refocusing so the focus trigger does not reopen it
+            instance.disable();
+            instance.reference.focus();
+            instance.enable();
+          }
+          dismiss();
+        };
+        const onFocusOut = (event) => {
+          const target = event.relatedTarget;
+          if (target && !instance.reference.contains(target) &&
+              !instance.popper.contains(target)) {
+            dismiss();
+          }
+        };
+        // On the trigger too: a click trigger (code-annotations: select) has no
+        // blur handling. Attached for the instance's lifetime so leaving the
+        // trigger also cancels a show still pending on the trigger delay.
+        instance.reference.addEventListener('focusout', onFocusOut);
+        return {
+          onShow() {
+            window.document.addEventListener('keydown', onKeyDown, true);
+            instance.popper.addEventListener('focusout', onFocusOut);
+          },
+          onHide() {
+            window.document.removeEventListener('keydown', onKeyDown, true);
+            instance.popper.removeEventListener('focusout', onFocusOut);
+          },
+          onDestroy() {
+            instance.reference.removeEventListener('focusout', onFocusOut);
+          },
+        };
+      },
+    };
     function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
       const config = {
         allowHTML: true,
@@ -520,6 +587,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
         interactiveBorder: 10,
         theme: 'quarto',
         placement: 'bottom-start',
+        plugins: [hideOnEscAndFocusOut],
       };
       if (contentFn) {
         config.content = contentFn;
@@ -682,44 +750,54 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
           const lineIds = lines.map((line) => {
             return targetCell + "-" + line;
           })
-          let top = null;
-          let height = null;
-          let parent = null;
+          // Each band is positioned against its own containing block, which is
+          // not the offsetParent of the lines, so place it from client rects.
+          const placeBand = (band, firstEl, lastEl, codeBlock) => {
+            const container = band.offsetParent;
+            if (container === null) {
+              return;
+            }
+            const containerRect = container.getBoundingClientRect();
+            // Reveal.js scales slides with a transform, so convert client
+            // pixels back to the CSS pixels of the container.
+            const scale = containerRect.height / container.offsetHeight || 1;
+            const firstRect = firstEl.getBoundingClientRect();
+            const lastRect = lastEl.getBoundingClientRect();
+            const top = (firstRect.top - containerRect.top) / scale - container.clientTop + container.scrollTop;
+            const height = (lastRect.bottom - firstRect.top) / scale;
+            band.style.top = top - 2 + "px";
+            band.style.height = height + 4 + "px";
+            if (codeBlock) {
+              // Without the copy button wrapper, the containing block is wider
+              // than the code block, so span the code block explicitly.
+              const blockRect = codeBlock.getBoundingClientRect();
+              band.style.left = (blockRect.left - containerRect.left) / scale - container.clientLeft + container.scrollLeft + "px";
+              band.style.width = blockRect.width / scale + "px";
+            }
+          };
           if (lineIds.length > 0) {
-              //compute the position of the single el (top and bottom and make a div)
-              const el = window.document.getElementById(lineIds[0]);
-              top = el.offsetTop;
-              height = el.offsetHeight;
-              parent = el.parentElement.parentElement;
-            if (lineIds.length > 1) {
-              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-              height = bottom - top;
+            const el = window.document.getElementById(lineIds[0]);
+            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+            const parent = el.parentElement.parentElement;
+            // cook up a div (if necessary) and position it
+            let div = window.document.getElementById("code-annotation-line-highlight");
+            if (div === null) {
+              div = window.document.createElement("div");
+              div.setAttribute("id", "code-annotation-line-highlight");
+              div.style.position = 'absolute';
+              parent.appendChild(div);
             }
-            if (top !== null && height !== null && parent !== null) {
-              // cook up a div (if necessary) and position it 
-              let div = window.document.getElementById("code-annotation-line-highlight");
-              if (div === null) {
-                div = window.document.createElement("div");
-                div.setAttribute("id", "code-annotation-line-highlight");
-                div.style.position = 'absolute';
-                parent.appendChild(div);
-              }
-              div.style.top = top - 2 + "px";
-              div.style.height = height + 4 + "px";
-              div.style.left = 0;
-              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-              if (gutterDiv === null) {
-                gutterDiv = window.document.createElement("div");
-                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-                gutterDiv.style.position = 'absolute';
-                const codeCell = window.document.getElementById(targetCell);
-                const gutter = codeCell.querySelector('.code-annotation-gutter');
-                gutter.appendChild(gutterDiv);
-              }
-              gutterDiv.style.top = top - 2 + "px";
-              gutterDiv.style.height = height + 4 + "px";
+            placeBand(div, el, lastEl, parent.closest("div.sourceCode") || parent);
+            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+            if (gutterDiv === null) {
+              gutterDiv = window.document.createElement("div");
+              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+              gutterDiv.style.position = 'absolute';
+              const codeCell = window.document.getElementById(targetCell);
+              const gutter = codeCell.querySelector('.code-annotation-gutter');
+              gutter.appendChild(gutterDiv);
             }
+            placeBand(gutterDiv, el, lastEl);
             selectedAnnoteEl = annoteEl;
           }
         };
@@ -817,6 +895,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
       }
     }
   });
+  </script>
+  <script type="application/javascript">
+  window.quartoScrollableRegionsLabels = {"code":"Scrollable code","output":"Scrollable output"};
   </script>
 </div> <!-- /content -->
 
